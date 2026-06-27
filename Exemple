@@ -1,0 +1,35 @@
+local Flux = loadstring(game:HttpGet("https://pastebin.com/raw/7tTHrvkn"))()
+
+local Window = Flux:Window("Meu Script", "Versão 1.0", Color3.fromRGB(255, 100, 100), Enum.KeyCode.RightControl)
+
+local Main = Window:Tab("Principal", "rbxassetid://1234567890")
+
+Main:Button("Executar", "Clique para executar uma ação", function()
+    print("Botão clicado!")
+end)
+
+Main:Toggle("Ativar", "Liga/Desliga a função", false, function(state)
+    print("Toggle:", state)
+end)
+
+Main:Slider("Velocidade", "Ajuste a velocidade", 0, 100, 50, function(value)
+    print("Velocidade:", value)
+end)
+
+Main:Dropdown("Selecionar", {"Opção 1", "Opção 2", "Opção 3"}, function(selected)
+    print("Selecionado:", selected)
+end)
+
+Main:Textbox("Digite algo", "Insira um valor", true, function(text)
+    print("Texto:", text)
+end)
+
+Main:Bind("Atalho", Enum.KeyCode.F, function()
+    print("Atalho pressionado!")
+end)
+
+Main:Label("Informação importante")
+Main:Line()
+
+-- Notificação
+Window:Notification("Ação concluída com sucesso!", "OK")
